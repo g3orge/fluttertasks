@@ -42,13 +42,11 @@ class Duck implements Flyable, Swimmable, Walkable{
 class Penguin implements Swimmable, Walkable {
   @override
   void swim() {
-    // TODO: implement swim
     print('penguin swim');
   }
 
   @override
   void walk() {
-    // TODO: implement walk
     print('penguin walk');
   }
   
