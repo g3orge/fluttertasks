@@ -9,7 +9,7 @@ class NoteCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-        padding: EdgeInsets.only(left: 10.0),
+        padding: EdgeInsets.only(left: 8.0, top: 2.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

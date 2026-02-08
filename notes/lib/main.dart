@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:notes/screens/note_list_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:notes/repository/note_repository.dart';
+import 'package:notes/router.dart';
 
 void main() {
   runApp(const NotesApp());
@@ -10,8 +12,13 @@ class NotesApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: const NotesListScreen(),
+    final NoteRepository repository = NoteRepository();
+
+    return RepositoryProvider<NoteRepository>.value(
+      value: repository,
+      child: MaterialApp.router(
+        routerConfig: createRouter(repository),
+      ),
     );
   }
 }
