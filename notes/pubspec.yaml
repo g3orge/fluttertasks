@@ -32,10 +32,17 @@ dependencies:
     sdk: flutter
   go_router: 
   flutter_bloc:
+  drift:
+  sqlite3_flutter_libs:
+  path_provider: 
+  path:
+  get_it:
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  drift_dev:
+  build_runner:
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

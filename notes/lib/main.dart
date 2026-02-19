@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:notes/repository/note_repository.dart';
+import 'package:notes/core/di/injection.dart';
 import 'package:notes/router.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  await setupDI();
+  
   runApp(const NotesApp());
 }
 
@@ -12,13 +15,8 @@ class NotesApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final NoteRepository repository = NoteRepository();
-
-    return RepositoryProvider<NoteRepository>.value(
-      value: repository,
-      child: MaterialApp.router(
-        routerConfig: createRouter(repository),
-      ),
+    return MaterialApp.router(
+      routerConfig: createRouter(),
     );
   }
 }

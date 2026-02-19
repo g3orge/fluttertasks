@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:notes/bloc/note_list_bloc.dart';
-import 'package:notes/screens/note_card.dart';
+import 'package:notes/presentation/bloc/note_list/note_list_bloc.dart';
+import 'package:notes/presentation/bloc/note_list/note_list_state.dart';
+import 'package:notes/presentation/widgets/note_card.dart';
 
 class NotesListScreen extends StatelessWidget {
   const NotesListScreen({super.key});

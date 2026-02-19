@@ -1,10 +1,10 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:notes/bloc/note_detail_bloc.dart';
-import 'package:notes/note.dart';
+import 'package:notes/presentation/bloc/note_detail/note_detail_bloc.dart';
+import 'package:notes/presentation/bloc/note_detail/note_detail_event.dart';
+import 'package:notes/presentation/bloc/note_detail/note_detail_state.dart';
+import 'package:notes/domain/entities/note.dart';
 
 class NoteDetailScreen extends StatefulWidget {
   const NoteDetailScreen({super.key});
@@ -28,7 +28,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
         body: _bodyController.text,
       )));
     } else {
-      final String id = Random().toString();
+      final String id = DateTime.now().millisecondsSinceEpoch.toString();
       bloc.add(CreateNoteDetailEvent(Note(
         id: id,
         title: _titleController.text,
