@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:notes/presentation/bloc/auth/auth_bloc.dart';
+import 'package:notes/presentation/bloc/auth/auth_event.dart';
 import 'package:notes/presentation/bloc/note_list/note_list_bloc.dart';
+import 'package:notes/presentation/bloc/note_list/note_list_event.dart';
 import 'package:notes/presentation/bloc/note_list/note_list_state.dart';
 import 'package:notes/presentation/widgets/note_card.dart';
 
@@ -19,7 +22,11 @@ class NotesListScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.yellow,
-        title: Text('Notes'),
+        leading: IconButton(
+          icon: const Icon(Icons.logout),
+          onPressed: () => context.read<AuthBloc>().add(AuthLoggedOut()),
+        ),
+        title: const Text('Notes'),
       ),
       body: BlocBuilder<NoteListBloc, NoteListState>(
         builder: (context, state) {
@@ -31,9 +38,40 @@ class NotesListScreen extends StatelessWidget {
                 itemExtent: 60.0,
                 itemBuilder: (context, index) {
                   final note = state.notes[index];
-                  return GestureDetector(
-                    onTap: () => context.go('/note/${note.id}'),
-                    child: NoteCard(title: note.title, preview: _preview(note.body)),
+                  return Dismissible(
+                    key: ValueKey(note.id),
+                    direction: DismissDirection.endToStart,
+                    background: Container(
+                      color: Colors.red,
+                      alignment: Alignment.centerRight,
+                      padding: const EdgeInsets.only(right: 16),
+                      child: const Icon(Icons.delete, color: Colors.white, size: 28),
+                    ),
+                    confirmDismiss: (direction) async {
+                      return await showDialog<bool>(
+                        context: context,
+                        builder: (ctx) => AlertDialog(
+                          title: const Text('Удалить заметку?'),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('Отмена'),
+                            ),
+                            TextButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('Удалить', style: TextStyle(color: Colors.red)),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                    onDismissed: (direction) {
+                      context.read<NoteListBloc>().add(DeleteNoteListEvent(note.id));
+                    },
+                    child: GestureDetector(
+                      onTap: () => context.go('/note/${note.id}'),
+                      child: NoteCard(title: note.title, preview: _preview(note.body)),
+                    ),
                   );
                 },
               ),

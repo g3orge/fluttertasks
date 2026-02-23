@@ -37,6 +37,7 @@ dependencies:
   path_provider: 
   path:
   get_it:
+  supabase_flutter: ^2.12.0
 
 dev_dependencies:
   flutter_test:

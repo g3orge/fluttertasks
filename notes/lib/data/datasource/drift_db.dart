@@ -10,6 +10,8 @@ class Notes extends Table {
   TextColumn get id => text()();
   TextColumn get title => text()();
   TextColumn get body => text()();
+  TextColumn get userId => text()();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -20,22 +22,44 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 3;
 
-  Future<List<Note>> getAllNotes() => select(notes).get();
-  
-  Future<Note?> getNoteById(String id) async {
-    final query = select(notes)..where((n) => n.id.equals(id));
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: _onUpgrade,
+  );
+
+  Future<void> _onUpgrade(Migrator m, int from, int to) async {
+    if (from < 2) {
+      await customStatement(
+        'ALTER TABLE notes ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0',
+      );
+    }
+    if (from < 3) {
+      await customStatement(
+        "ALTER TABLE notes ADD COLUMN user_id TEXT NOT NULL DEFAULT ''",
+      );
+    }
+  }
+
+  Future<List<Note>> getAllNotesForUser(String userId) =>
+      (select(notes)..where((n) => n.userId.equals(userId))).get();
+
+  Future<Note?> getNoteById(String id, String userId) async {
+    final query = select(notes)..where((n) => n.id.equals(id) & n.userId.equals(userId));
     final results = await query.get();
+    
     return results.isEmpty ? null : results.first;
   }
-  
+
   Future<int> insertNote(NotesCompanion note) => into(notes).insert(note);
+
+  Future<int> deleteAllForUser(String userId) => (delete(notes)..where((n) => n.userId.equals(userId))).go();
   
   Future<bool> updateNote(Note note) => update(notes).replace(note);
   
-  Future<int> deleteNoteById(String id) {
-    return (delete(notes)..where((n) => n.id.equals(id))).go();
+  Future<int> deleteNoteById(String id, String userId) {
+    return (delete(notes)..where((n) => n.id.equals(id) & n.userId.equals(userId))).go();
   }
 }
 

@@ -9,8 +9,15 @@ class NoteListBloc extends Bloc<NoteListEvents, NoteListState> {
 
   NoteListBloc(this.repo) : super(NoteListLoaded([])) {
     on<LoadNoteListEvent>((event, emit) async {
-      final List<Note> notes = await repo.getAll();
+      var notes = await repo.getAll();
       emit(NoteListLoaded(notes));
+      try {
+        await repo.refreshFromRemote();
+        notes = await repo.getAll();
+        emit(NoteListLoaded(notes));
+      } catch (e) {
+        print("error in notelistbloc: $e");
+      }
     });
 
     on<DeleteNoteListEvent>((event, emit) async {
