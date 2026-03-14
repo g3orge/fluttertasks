@@ -38,6 +38,9 @@ dependencies:
   path:
   get_it:
   supabase_flutter: ^2.12.0
+  image_picker: ^1.0.7
+  permission_handler: ^11.3.0
+  share_plus: ^7.2.2
 
 dev_dependencies:
   flutter_test:

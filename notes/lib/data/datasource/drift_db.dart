@@ -11,6 +11,7 @@ class Notes extends Table {
   TextColumn get title => text()();
   TextColumn get body => text()();
   TextColumn get userId => text()();
+  TextColumn get imagePath => text().nullable()();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
@@ -22,7 +23,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -38,6 +39,11 @@ class AppDatabase extends _$AppDatabase {
     if (from < 3) {
       await customStatement(
         "ALTER TABLE notes ADD COLUMN user_id TEXT NOT NULL DEFAULT ''",
+      );
+    }
+    if (from < 4) {
+      await customStatement(
+        'ALTER TABLE notes ADD COLUMN image_path TEXT',
       );
     }
   }

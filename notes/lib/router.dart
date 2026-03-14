@@ -10,6 +10,8 @@ import 'package:notes/presentation/bloc/note_detail/note_detail_event.dart';
 import 'package:notes/presentation/bloc/note_list/note_list_bloc.dart';
 import 'package:notes/presentation/bloc/note_list/note_list_event.dart';
 import 'package:notes/domain/repositories/note_repository.dart';
+import 'package:notes/domain/use_cases/attach_image_to_note_use_case.dart';
+import 'package:notes/domain/use_cases/share_note_use_case.dart';
 import 'package:notes/presentation/screens/login_page.dart';
 import 'package:notes/presentation/screens/note_detail_screen.dart';
 import 'package:notes/presentation/screens/note_list_screen.dart';
@@ -59,8 +61,11 @@ GoRouter createRouter() {
           final String id = state.pathParameters['id']!;
           return BlocProvider<NoteDetailBloc>(
             create: (context) =>
-                NoteDetailBloc(getIt<NoteRepository>())
-                  ..add(LoadNoteDetailEvent(id)),
+                NoteDetailBloc(
+                  getIt<NoteRepository>(),
+                  getIt<AttachImageToNoteUseCase>(),
+                  getIt<ShareNoteUseCase>(),
+                )..add(LoadNoteDetailEvent(id)),
             child: const NoteDetailScreen(),
           );
         },
@@ -69,7 +74,11 @@ GoRouter createRouter() {
         path: '/create',
         builder: (context, state) {
           return BlocProvider<NoteDetailBloc>(
-            create: (context) => NoteDetailBloc(getIt<NoteRepository>()),
+            create: (context) => NoteDetailBloc(
+              getIt<NoteRepository>(),
+              getIt<AttachImageToNoteUseCase>(),
+              getIt<ShareNoteUseCase>(),
+            ),
             child: const NoteDetailScreen(),
           );
         },

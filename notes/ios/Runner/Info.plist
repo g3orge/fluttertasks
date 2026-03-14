@@ -41,6 +41,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Приложение запрашивает доступ к камере для прикрепления фото к заметкам.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Приложение запрашивает доступ к галерее для выбора фото к заметкам.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>

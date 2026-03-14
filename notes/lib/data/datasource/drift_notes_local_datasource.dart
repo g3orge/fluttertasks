@@ -26,6 +26,7 @@ class DriftNotesLocalDataSource implements NotesLocalDataSource {
       title: n.title,
       body: n.body,
       updatedAt: n.updatedAt,
+      imagePath: n.imagePath,
     )).toList();
   }
 
@@ -46,6 +47,7 @@ class DriftNotesLocalDataSource implements NotesLocalDataSource {
       title: note.title,
       body: note.body,
       updatedAt: note.updatedAt,
+      imagePath: note.imagePath,
     );
   }
 
@@ -61,6 +63,7 @@ class DriftNotesLocalDataSource implements NotesLocalDataSource {
       title: Value(note.title),
       body: Value(note.body),
       userId: Value(uid),
+      imagePath: Value(note.imagePath),
       updatedAt: Value(note.updatedAt),
     ));
   }
@@ -77,6 +80,7 @@ class DriftNotesLocalDataSource implements NotesLocalDataSource {
       title: note.title,
       body: note.body,
       userId: uid,
+      imagePath: note.imagePath,
       updatedAt: note.updatedAt,
     ));
   }
